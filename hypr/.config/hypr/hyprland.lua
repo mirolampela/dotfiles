@@ -421,5 +421,11 @@ hl.device({
 })
 
 
--- Discord push-to-talk via GlobalShortcuts portal (mouse side button = F13 via logid)
-hl.bind("mouse:275", hl.dsp.global("discord:discord-push-to-talk"), { bypass = true, non_consuming = true })
+
+
+
+-- Discord push-to-talk via GlobalShortcuts portal (mouse side button)
+hl.bind("mouse:276", hl.dsp.global("discord:discord-push-to-talk"), { bypass = true, non_consuming = true })
+
+-- Toggle fullscreen for the active window
+hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))

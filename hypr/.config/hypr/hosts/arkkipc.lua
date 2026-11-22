@@ -4,3 +4,6 @@ hl.monitor({
     position = "0x0",
     scale    = 1
 })
+
+-- Disable automatic HDR switching for fullscreen apps (monitor runs 8-bit)
+hl.config({ render = { cm_auto_hdr = 0 } })
