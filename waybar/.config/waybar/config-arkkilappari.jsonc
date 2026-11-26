@@ -1,0 +1,20 @@
+// Laptop layout: reuses all module settings from config.jsonc,
+// only the module lists differ
+{
+    "include": ["~/.config/waybar/config.jsonc"],
+
+    "modules-left": [
+        "hyprland/workspaces",
+        "mpris"
+    ],
+    "modules-center": [],
+    "modules-right": [
+        "group/apps",
+        "pulseaudio",
+        "network",
+        "bluetooth",
+        "battery",
+        "clock",
+        "custom/power"
+    ]
+}
