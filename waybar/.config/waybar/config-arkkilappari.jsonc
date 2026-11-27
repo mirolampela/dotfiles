@@ -13,6 +13,7 @@
         "pulseaudio",
         "network",
         "bluetooth",
+        "memory",
         "battery",
         "clock",
         "custom/power"
