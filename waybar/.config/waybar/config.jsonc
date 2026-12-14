@@ -211,7 +211,7 @@
     },
     "group/apps": {
         "orientation": "horizontal",
-        "modules": ["custom/steam", "custom/discord", "custom/spotify", "custom/battlenet"]
+        "modules": ["custom/steam", "custom/discord", "custom/spotify", "custom/zoom", "custom/battlenet"]
     },
     "custom/steam": {
         "exec": "~/.config/waybar/apps.sh steam",
@@ -236,6 +236,12 @@
         "interval": 5,
         "on-click": "env LUTRIS_SKIP_INIT=1 lutris lutris:rungameid/1",
         "on-click-right": "~/.config/waybar/apps.sh battlenet menu"
+    },
+    "custom/zoom": {
+        "exec": "sh -c 'while true; do ~/.config/waybar/apps.sh zoom; sleep 2; done'",
+        "return-type": "json",
+        "on-click": "~/.config/waybar/apps.sh zoom focus",
+        "on-click-right": "~/.config/waybar/apps.sh zoom menu"
     },
     "custom/spotify": {
         "exec": "~/.config/waybar/apps.sh spotify",

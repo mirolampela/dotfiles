@@ -11,6 +11,8 @@ declare -A APPS=(
     [steam]="Steam|"$'\uf1b6'"|steam|"
     [discord]="Discord|"$'\uf392'"|Discord discord|"
     [spotify]="Spotify|"$'\uf1bc'"|spotify|"
+    [zoom]="Zoom|"$'\U000f0567'"|zoom|"
+    [zoom]="Zoom|"$'\U000f0567'"|zoom|"
     [battlenet]="Battle.net|"$'\uf11b'"||lutris-wrapper Battle.net"
 )
 
@@ -29,6 +31,32 @@ if [[ "$1" == "spotify" && "$2" == "focus" ]]; then
     exit 0
 fi
 
+# Zoom: hidden when not running, left click focuses the window
+if [[ "$1" == "zoom" ]]; then
+    if [[ -z "$2" ]] && ! pgrep -x zoom > /dev/null; then
+        echo '{"text": "", "class": "stopped"}'
+        exit 0
+    fi
+    if [[ "$2" == "focus" ]]; then
+        hyprctl dispatch 'hl.dsp.focus({ window = "class:(?i)zoom" })' | grep -q ok \
+            || setsid -f zoom > /dev/null 2>&1
+        exit 0
+    fi
+fi
+
+# Zoom: hidden when not running, left click focuses the window
+if [[ "$1" == "zoom" ]]; then
+    if [[ -z "$2" ]] && ! pgrep -x zoom > /dev/null; then
+        echo '{"text": "", "class": "stopped"}'
+        exit 0
+    fi
+    if [[ "$2" == "focus" ]]; then
+        hyprctl dispatch 'hl.dsp.focus({ window = "class:(?i)zoom" })' | grep -q ok \
+            || setsid -f zoom > /dev/null 2>&1
+        exit 0
+    fi
+fi
+
 # Right-click menus: apps.sh <id> menu
 if [[ "$2" == "menu" ]]; then
     # When the app is not running, only offer to launch it
@@ -43,6 +71,8 @@ if [[ "$2" == "menu" ]]; then
             [steam]="steam"
             [discord]="discord"
             [spotify]="spotify-launcher"
+    [zoom]="zoom"
+    [zoom]="zoom"
             [battlenet]="env LUTRIS_SKIP_INIT=1 lutris lutris:rungameid/1"
         )
         choice=$(printf "Launch %s" "$name" | fuzzel --dmenu --prompt "$name: " --lines 1 --width 22)
@@ -92,6 +122,15 @@ if [[ "$2" == "menu" ]]; then
                 "Next")         playerctl -p spotify next ;;
                 "Previous")     playerctl -p spotify previous ;;
                 "Quit Spotify") pkill -x spotify; sleep 1; pkill -RTMIN+9 waybar ;;
+            esac
+            ;;
+
+        zoom)
+            choice=$(printf "Show Zoom\nQuit Zoom" \
+                | fuzzel --dmenu --prompt "Zoom: " --lines 2 --width 20)
+            case "$choice" in
+                "Show Zoom") hyprctl dispatch 'hl.dsp.focus({ window = "class:(?i)zoom" })' ;;
+                "Quit Zoom") pkill -x zoom; sleep 1; pkill -RTMIN+9 waybar ;;
             esac
             ;;
 
